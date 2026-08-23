@@ -2,32 +2,159 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AI Auto-Roast | АвтоСкан Лебап</title>
+    <!-- Имитация приложения на телефоне -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <style>
-        body { background: #0f172a; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
-        .card { max-width: 400px; margin: 40px auto; background: #1e293b; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
-        input { width: 80%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; text-align: center; }
-        button { background: #3b82f6; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; width: 100%; }
-        button:hover { background: #2563eb; }
-        #result { margin-top: 20px; font-size: 18px; color: #38bdf8; line-height: 1.5; }
-        .contact-box { margin-top: 25px; padding: 15px; background: #0f172a; border-radius: 10px; border: 1px solid #3b82f6; font-size: 15px; }
-        .contact-box a { color: #22c55e; text-decoration: none; font-weight: bold; font-size: 18px; display: block; margin-top: 8px; }
+        * { box-sizing: border-box; }
+        body { 
+            background: linear-gradient(135deg, #090d16 0%, #1a233a 100%); 
+            color: #fff; 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card { 
+            width: 100%;
+            max-width: 420px; 
+            background: rgba(30, 41, 59, 0.7); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 24px; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.1); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        h2 { margin-top: 0; font-size: 24px; letter-spacing: 0.5px; color: #f8fafc; }
+        p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+        
+        input { 
+            width: 100%; 
+            padding: 14px 16px; 
+            margin-bottom: 15px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            background: rgba(15, 23, 42, 0.8); 
+            color: #fff; 
+            font-size: 16px; 
+            text-align: center; 
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+
+        button { 
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            width: 100%; 
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: transform 0.1s ease, opacity 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+        
+        #result { 
+            margin-top: 18px; 
+            font-size: 15px; 
+            color: #38bdf8; 
+            line-height: 1.5; 
+            font-weight: 500;
+        }
+        
+        .video-container { 
+            margin-top: 15px; 
+            border-radius: 14px; 
+            overflow: hidden; 
+            display: none; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .video-container img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            display: block; 
+        }
+        
+        /* Премиальный рекламный блок */
+        .partner-ad { 
+            margin-top: 20px; 
+            padding: 14px; 
+            background: rgba(15, 23, 42, 0.6); 
+            border-radius: 14px; 
+            border: 1px dashed rgba(234, 179, 8, 0.4); 
+            font-size: 13px; 
+            color: #facc15; 
+            text-align: left;
+        }
+        .partner-ad b { color: #fff; display: block; margin-top: 3px; font-size: 14px; }
+        
+        /* Блок связи */
+        .contact-box { 
+            margin-top: 15px; 
+            padding: 14px; 
+            background: rgba(15, 23, 42, 0.8); 
+            border-radius: 14px; 
+            border: 1px solid rgba(59, 130, 246, 0.3); 
+            font-size: 13px; 
+            color: #cbd5e1;
+        }
+        .contact-box a { 
+            color: #4ade80; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 17px; 
+            display: inline-block; 
+            margin-top: 4px; 
+        }
+        .ad-offer { 
+            font-size: 11px; 
+            color: #94a3b8; 
+            margin-top: 8px; 
+            display: block; 
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 6px;
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <h2>🚗 AI Auto-Roast</h2>
-        <p>Введите модель машины, и нейросеть выдаст суровую правду!</p>
+        <p>ИИ-сканер машин и народный юмор Лебапа</p>
+        
         <input type="text" id="carInput" placeholder="Например: Toyota Camry">
         <br>
         <button onclick="roastCar()">Проверить тачку</button>
+        
         <div id="result"></div>
+        
+        <div class="video-container" id="videoBox">
+            <img id="funnyGif" src="" alt="Видео прикол">
+        </div>
 
-        <!-- Блок для связи и рекламы -->
+        <div class="partner-ad">
+            ⭐ <b>Рекомендуем:</b> Автозапчасти и масла в Лебапе со скидкой для подписчиков!
+        </div>
+
         <div class="contact-box">
-            📞 Нужны запчасти, авто или помощь? Звони:<br>
+            📞 Связь с разработчиком:<br>
             <a href="tel:+99363778188">+993 (63) 77-81-88</a>
+            <span class="ad-offer">💼 Хотите разместить рекламу своего бизнеса здесь? Звоните!</span>
         </div>
     </div>
 
@@ -35,21 +162,39 @@
         function roastCar() {
             const car = document.getElementById('carInput').value.trim();
             const resultDiv = document.getElementById('result');
+            const videoBox = document.getElementById('videoBox');
+            const funnyGif = document.getElementById('funnyGif');
+
             if (!car) {
                 resultDiv.innerHTML = "⚠️ Сначала введи название машины!";
+                videoBox.style.display = "none";
                 return;
             }
             
-            resultDiv.innerHTML = "🔄 Сканируем состояние авто...";
+            resultDiv.innerHTML = "🔄 Нейросеть сканирует узлы и агрегаты...";
+            videoBox.style.display = "none";
             
             setTimeout(() => {
-                const roasts = [
-                    `<b>${car}</b> — это не просто машина, это мобильный психотерапевт для кошелька. Каждая поездка — лотерея: доедешь до дома или начнешь ремонт прямо на дороге!`,
-                    `<b>${car}</b> говорит о тебе всё: любишь жить на грани между зарплатой и стоп-кадрами на СТО. Запчасти стоят дорого, но стиль требует жертв!`,
-                    `<b>${car}</b> — выбор оптимистов. В салоне вера в светлое будущее, а на приборной панели новогодняя елка из ошибок. Зато слесари знают тебя по имени!`
+                const data = [
+                    {
+                        text: `<b>${car}</b> — заводится с полпинка, но только если на улице тепло, а в баке хороший бензин!`,
+                        gif: "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif"
+                    },
+                    {
+                        text: `<b>${car}</b> — эта тачка собрана из оптимизма и изоленты. На СТО тебя уже считают почетным инвестором!`,
+                        gif: "https://media.giphy.com/media/13Hgw5H70XijEQ/giphy.gif"
+                    },
+                    {
+                        text: `<b>${car}</b> — летит по трассе так, будто у водителя бессмертие в прокачке уровня!`,
+                        gif: "https://media.giphy.com/media/10JhviHorv21LW/giphy.gif"
+                    }
                 ];
-                resultDiv.innerHTML = roasts[Math.floor(Math.random() * roasts.length)];
-            }, 800);
+
+                const randomChoice = data[Math.floor(Math.random() * data.length)];
+                resultDiv.innerHTML = randomChoice.text;
+                funnyGif.src = randomChoice.gif;
+                videoBox.style.display = "block";
+            }, 900);
         }
     </script>
 </body>
