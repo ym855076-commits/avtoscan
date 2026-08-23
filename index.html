@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>AI Auto-Roast | АвтоСкан Лебап</title>
-    <!-- Имитация приложения на телефоне -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <style>
@@ -83,15 +82,15 @@
             display: none; 
             box-shadow: 0 8px 20px rgba(0,0,0,0.4);
             border: 1px solid rgba(255,255,255,0.1);
+            background: #000;
         }
         .video-container img { 
             width: 100%; 
-            height: 180px; 
+            height: 190px; 
             object-fit: cover; 
             display: block; 
         }
         
-        /* Премиальный рекламный блок */
         .partner-ad { 
             margin-top: 20px; 
             padding: 14px; 
@@ -104,7 +103,6 @@
         }
         .partner-ad b { color: #fff; display: block; margin-top: 3px; font-size: 14px; }
         
-        /* Блок связи */
         .contact-box { 
             margin-top: 15px; 
             padding: 14px; 
@@ -137,14 +135,14 @@
         <h2>🚗 AI Auto-Roast</h2>
         <p>ИИ-сканер машин и народный юмор Лебапа</p>
         
-        <input type="text" id="carInput" placeholder="Например: Toyota Camry">
+        <input type="text" id="carInput" placeholder="Например: Жигули, BMW, Camry">
         <br>
         <button onclick="roastCar()">Проверить тачку</button>
         
         <div id="result"></div>
         
         <div class="video-container" id="videoBox">
-            <img id="funnyGif" src="" alt="Видео прикол">
+            <img id="funnyGif" src="" alt="Авто прикол">
         </div>
 
         <div class="partner-ad">
@@ -160,12 +158,13 @@
 
     <script>
         function roastCar() {
-            const car = document.getElementById('carInput').value.trim();
+            let rawInput = document.getElementById('carInput').value.trim();
+            let carInput = rawInput.toLowerCase();
             const resultDiv = document.getElementById('result');
             const videoBox = document.getElementById('videoBox');
             const funnyGif = document.getElementById('funnyGif');
 
-            if (!car) {
+            if (!rawInput) {
                 resultDiv.innerHTML = "⚠️ Сначала введи название машины!";
                 videoBox.style.display = "none";
                 return;
@@ -175,26 +174,39 @@
             videoBox.style.display = "none";
             
             setTimeout(() => {
-                const data = [
-                    {
-                        text: `<b>${car}</b> — заводится с полпинка, но только если на улице тепло, а в баке хороший бензин!`,
-                        gif: "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif"
-                    },
-                    {
-                        text: `<b>${car}</b> — эта тачка собрана из оптимизма и изоленты. На СТО тебя уже считают почетным инвестором!`,
-                        gif: "https://media.giphy.com/media/13Hgw5H70XijEQ/giphy.gif"
-                    },
-                    {
-                        text: `<b>${car}</b> — летит по трассе так, будто у водителя бессмертие в прокачке уровня!`,
-                        gif: "https://media.giphy.com/media/10JhviHorv21LW/giphy.gif"
-                    }
-                ];
+                let roastText = "";
+                let gifUrl = "";
 
-                const randomChoice = data[Math.floor(Math.random() * data.length)];
-                resultDiv.innerHTML = randomChoice.text;
-                funnyGif.src = randomChoice.gif;
+                // Проверка на Жигули / ВАЗ
+                if (carInput.includes('жигули') || carInput.includes('ваз') || carInput.includes('lada') || carInput.includes('лада') || carInput.includes('07') || carInput.includes('06')) {
+                    roastText = `<b>${rawInput}</b> — легенда Лебапа! Печка греет только летом, зато музыка орет на всю махаллю.`;
+                    gifUrl = "https://media1.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif";
+                } 
+                // Проверка на BMW
+                else if (carInput.includes('bmw') || carInput.includes('бмв')) {
+                    roastText = `<b>${rawInput}</b> — поворотники? Нет, не слышали! Создана для того, чтобы оставлять всю зарплату на заправке и СТО.`;
+                    gifUrl = "https://media3.giphy.com/media/3ornk7r9883iPZkF72/giphy.gif";
+                } 
+                // Проверка на Toyota / Camry
+                else if (carInput.includes('toyota') || carInput.includes('камри') || carInput.includes('camry') || carInput.includes('тойота')) {
+                    roastText = `<b>${rawInput}</b> — машина времени: выглядит одинаково круто и уверенно на любой дороге Лебапа. Неубиваемая классика!`;
+                    gifUrl = "https://media2.giphy.com/media/10JhviHorv21LW/giphy.gif";
+                } 
+                // Проверка на Mercedes
+                else if (carInput.includes('mercedes') || carInput.includes('mers') || carInput.includes('мерс') || carInput.includes('мерседес')) {
+                    roastText = `<b>${rawInput}</b> — статус обязывает! Едет мягко, но каждый визит на сервис заставляет пить успокоительное.`;
+                    gifUrl = "https://media4.giphy.com/media/5wWf7H89PisM6An8UAU/giphy.gif";
+                } 
+                // Универсальный вариант для остальных машин
+                else {
+                    roastText = `<b>${rawInput}</b> — летит по трассе так, будто у водителя бессмертие в кармане! Мастера на СТО уже ждут тебя.`;
+                    gifUrl = "https://media1.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif";
+                }
+
+                resultDiv.innerHTML = roastText;
+                funnyGif.src = gifUrl;
                 videoBox.style.display = "block";
-            }, 900);
+            }, 800);
         }
     </script>
 </body>
