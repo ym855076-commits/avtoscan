@@ -23,13 +23,13 @@
         .card { 
             width: 100%;
             max-width: 420px; 
-            background: rgba(30, 41, 59, 0.7); 
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(30, 41, 59, 0.75); 
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             padding: 24px; 
             border-radius: 24px; 
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.1); 
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(59, 130, 246, 0.15); 
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         h2 { margin-top: 0; font-size: 24px; letter-spacing: 0.5px; color: #f8fafc; }
         p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
@@ -40,7 +40,7 @@
             margin-bottom: 15px; 
             border-radius: 12px; 
             border: 1px solid rgba(255, 255, 255, 0.15); 
-            background: rgba(15, 23, 42, 0.8); 
+            background: rgba(15, 23, 42, 0.85); 
             color: #fff; 
             font-size: 16px; 
             text-align: center; 
@@ -49,7 +49,7 @@
         }
         input:focus {
             border-color: #3b82f6;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
         }
 
         button { 
@@ -142,7 +142,7 @@
         <div id="result"></div>
         
         <div class="image-container" id="imageBox">
-            <img id="carPhoto" src="" alt="Красивое фото машины">
+            <img id="carPhoto" src="" alt="Фото машины">
         </div>
 
         <div class="partner-ad">
@@ -177,30 +177,35 @@
                 let roastText = "";
                 let photoUrl = "";
 
-                // Проверка на Жигули / ВАЗ / Лада
+                // Жигули / ВАЗ / Лада / Нива
                 if (carInput.includes('жигули') || carInput.includes('ваз') || carInput.includes('lada') || carInput.includes('лада') || carInput.includes('07') || carInput.includes('06') || carInput.includes('нива')) {
-                    roastText = `<b>${rawInput}</b> — абсолютный король махаллы! Печка работает как испаритель, тормоза — по настроению, зато в багажнике всегда лежит запчасть на все случаи жизни.`;
-                    photoUrl = "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80"; // Стильное фото классики
+                    roastText = `<b>${rawInput}</b> — легенда улиц Лебапа! Печка греет только летом, в салоне пахнет бензином и романтикой, зато проедет там, где танки застревают!`;
+                    photoUrl = "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80";
                 } 
-                // Проверка на BMW
+                // BMW
                 else if (carInput.includes('bmw') || carInput.includes('бмв')) {
-                    roastText = `<b>${rawInput}</b> — владелец этой тачки искренне считает, что поворотники — это лишний вес. Каждая поездка на заправку оформляется как кредит под залог почки!`;
-                    photoUrl = "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"; // Крутая BMW
+                    roastText = `<b>${rawInput}</b> — создана для того, чтобы оставлять всю зарплату на СТО. Поворотники отсутствуют в комплектации с завода!`;
+                    photoUrl = "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80";
                 } 
-                // Проверка на Toyota / Camry
+                // Toyota / Camry
                 else if (carInput.includes('toyota') || carInput.includes('камри') || carInput.includes('camry') || carInput.includes('тойота')) {
-                    roastText = `<b>${rawInput}</b> — эта машина переживет апокалипсис, тараканов и курс доллара. Ломаться в ней просто стыдно перед соседями!`;
-                    photoUrl = "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80"; // Строгая Toyota
+                    roastText = `<b>${rawInput}</b> — эта машина переживет всё: и жару, и плохой бензин, и любые дороги. Ломаться в ней просто стыдно!`;
+                    photoUrl = "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80";
                 } 
-                // Проверка на Mercedes
+                // Mercedes
                 else if (carInput.includes('mercedes') || carInput.includes('mers') || carInput.includes('мерс') || carInput.includes('мерседес')) {
-                    roastText = `<b>${rawInput}</b> — едешь как в мягком кресле бизнес-класса, но на панели столько лампочек горит, будто это новогодняя елка в центре города!`;
-                    photoUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"; // Шикарный Mercedes
-                } 
-                // Универсальный вариант для остальных машин
+                    roastText = `<b>${rawInput}</b> — едешь как шейх, но каждый визит на диагностику заставляет пить успокоительное.`;
+                    photoUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80";
+                }
+                // Hyundai / Kia
+                else if (carInput.includes('hyundai') || carInput.includes('kia') || carInput.includes('хендай') || carInput.includes('киа') || carInput.includes('elantra') || carInput.includes('accent')) {
+                    roastText = `<b>${rawInput}</b> — народный любимец таксистов и работяг! Запчасти есть в каждом киоске, а расход топлива радует душу.`;
+                    photoUrl = "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80";
+                }
+                // Универсальный вариант
                 else {
-                    roastText = `<b>${rawInput}</b> — редкий зверь на дорогах! Мастера на СТО уже открывают шампанское, видя тебя на горизонте.`;
-                    photoUrl = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"; // Крутая спорт-машина
+                    roastText = `<b>${rawInput}</b> — редкий зверь на трассе! Мастера на СТО уже открывают шампанское, видя тебя в зеркале заднего вида.`;
+                    photoUrl = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80";
                 }
 
                 resultDiv.innerHTML = roastText;
@@ -210,4 +215,4 @@
         }
     </script>
 </body>
-</html>
+</html>                        
