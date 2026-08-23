@@ -75,18 +75,18 @@
             font-weight: 500;
         }
         
-        .video-container { 
+        .image-container { 
             margin-top: 15px; 
             border-radius: 14px; 
             overflow: hidden; 
             display: none; 
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
             background: #000;
         }
-        .video-container img { 
+        .image-container img { 
             width: 100%; 
-            height: 190px; 
+            height: 210px; 
             object-fit: cover; 
             display: block; 
         }
@@ -141,8 +141,8 @@
         
         <div id="result"></div>
         
-        <div class="video-container" id="videoBox">
-            <img id="funnyGif" src="" alt="Авто прикол">
+        <div class="image-container" id="imageBox">
+            <img id="carPhoto" src="" alt="Красивое фото машины">
         </div>
 
         <div class="partner-ad">
@@ -161,51 +161,51 @@
             let rawInput = document.getElementById('carInput').value.trim();
             let carInput = rawInput.toLowerCase();
             const resultDiv = document.getElementById('result');
-            const videoBox = document.getElementById('videoBox');
-            const funnyGif = document.getElementById('funnyGif');
+            const imageBox = document.getElementById('imageBox');
+            const carPhoto = document.getElementById('carPhoto');
 
             if (!rawInput) {
                 resultDiv.innerHTML = "⚠️ Сначала введи название машины!";
-                videoBox.style.display = "none";
+                imageBox.style.display = "none";
                 return;
             }
             
-            resultDiv.innerHTML = "🔄 Нейросеть сканирует узлы и агрегаты...";
-            videoBox.style.display = "none";
+            resultDiv.innerHTML = "🔄 Нейросеть сканирует кузов и двигатель...";
+            imageBox.style.display = "none";
             
             setTimeout(() => {
                 let roastText = "";
-                let gifUrl = "";
+                let photoUrl = "";
 
-                // Проверка на Жигули / ВАЗ
-                if (carInput.includes('жигули') || carInput.includes('ваз') || carInput.includes('lada') || carInput.includes('лада') || carInput.includes('07') || carInput.includes('06')) {
-                    roastText = `<b>${rawInput}</b> — легенда Лебапа! Печка греет только летом, зато музыка орет на всю махаллю.`;
-                    gifUrl = "https://media1.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif";
+                // Проверка на Жигули / ВАЗ / Лада
+                if (carInput.includes('жигули') || carInput.includes('ваз') || carInput.includes('lada') || carInput.includes('лада') || carInput.includes('07') || carInput.includes('06') || carInput.includes('нива')) {
+                    roastText = `<b>${rawInput}</b> — абсолютный король махаллы! Печка работает как испаритель, тормоза — по настроению, зато в багажнике всегда лежит запчасть на все случаи жизни.`;
+                    photoUrl = "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80"; // Стильное фото классики
                 } 
                 // Проверка на BMW
                 else if (carInput.includes('bmw') || carInput.includes('бмв')) {
-                    roastText = `<b>${rawInput}</b> — поворотники? Нет, не слышали! Создана для того, чтобы оставлять всю зарплату на заправке и СТО.`;
-                    gifUrl = "https://media3.giphy.com/media/3ornk7r9883iPZkF72/giphy.gif";
+                    roastText = `<b>${rawInput}</b> — владелец этой тачки искренне считает, что поворотники — это лишний вес. Каждая поездка на заправку оформляется как кредит под залог почки!`;
+                    photoUrl = "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"; // Крутая BMW
                 } 
                 // Проверка на Toyota / Camry
                 else if (carInput.includes('toyota') || carInput.includes('камри') || carInput.includes('camry') || carInput.includes('тойота')) {
-                    roastText = `<b>${rawInput}</b> — машина времени: выглядит одинаково круто и уверенно на любой дороге Лебапа. Неубиваемая классика!`;
-                    gifUrl = "https://media2.giphy.com/media/10JhviHorv21LW/giphy.gif";
+                    roastText = `<b>${rawInput}</b> — эта машина переживет апокалипсис, тараканов и курс доллара. Ломаться в ней просто стыдно перед соседями!`;
+                    photoUrl = "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=800&q=80"; // Строгая Toyota
                 } 
                 // Проверка на Mercedes
                 else if (carInput.includes('mercedes') || carInput.includes('mers') || carInput.includes('мерс') || carInput.includes('мерседес')) {
-                    roastText = `<b>${rawInput}</b> — статус обязывает! Едет мягко, но каждый визит на сервис заставляет пить успокоительное.`;
-                    gifUrl = "https://media4.giphy.com/media/5wWf7H89PisM6An8UAU/giphy.gif";
+                    roastText = `<b>${rawInput}</b> — едешь как в мягком кресле бизнес-класса, но на панели столько лампочек горит, будто это новогодняя елка в центре города!`;
+                    photoUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80"; // Шикарный Mercedes
                 } 
                 // Универсальный вариант для остальных машин
                 else {
-                    roastText = `<b>${rawInput}</b> — летит по трассе так, будто у водителя бессмертие в кармане! Мастера на СТО уже ждут тебя.`;
-                    gifUrl = "https://media1.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif";
+                    roastText = `<b>${rawInput}</b> — редкий зверь на дорогах! Мастера на СТО уже открывают шампанское, видя тебя на горизонте.`;
+                    photoUrl = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"; // Крутая спорт-машина
                 }
 
                 resultDiv.innerHTML = roastText;
-                funnyGif.src = gifUrl;
-                videoBox.style.display = "block";
+                carPhoto.src = photoUrl;
+                imageBox.style.display = "block";
             }, 800);
         }
     </script>
