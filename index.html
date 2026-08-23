@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Auto-Roast | АвтоСкан</title>
+    <style>
+        body { background: #0f172a; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
+        .card { max-width: 400px; margin: 40px auto; background: #1e293b; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        input { width: 80%; padding: 12px; margin: 15px 0; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; }
+        button { background: #3b82f6; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2563eb; }
+        #result { margin-top: 20px; font-size: 18px; color: #38bdf8; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🚗 AI Auto-Roast</h2>
+        <p>Введите модель машины (например: BMW E34), и ИИ выдаст диагноз!</p>
+        <input type="text" id="carInput" placeholder="Например: BMW E34">
+        <br>
+        <button onclick="roastCar()">Проверить тачку</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        function roastCar() {
+            const car = document.getElementById('carInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            if (!car) {
+                resultDiv.innerHTML = "⚠️ Сначала введи название машины!";
+                return;
+            }
+            const roasts = [
+                `<b>${car}</b> — это не просто машина, это мобильный психотерапевт для кошелька. Каждая поездка — лотерея: доедешь до дома или начнешь ремонт прямо на дороге!`,
+                `<b>${car}</b> говорит о тебе всё: любишь жить на грани между зарплатой и стоп-кадрами на СТО. Запчасти стоят дорого, но стиль требует жертв!`,
+                `<b>${car}</b> — выбор романтиков. В салоне вера в светлое будущее, а на приборной панели новогодняя елка из ошибок. Зато слесари на районе знают тебя по имени!`
+            ];
+            resultDiv.innerHTML = roasts[Math.floor(Math.random() * roasts.length)];
+        }
+    </script>
+</body>
+</html>
